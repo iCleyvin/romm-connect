@@ -1,20 +1,12 @@
 # RoMM Connect
 
-A mobile client for [RoMM](https://github.com/rommapp/romm) (ROM Manager) - browse, play, and manage your retro game collection from your phone.
-
-**by Cleyvin @ 2026**
-
-[![Donate](https://img.shields.io/badge/Donate-PayPal-blue.svg?style=for-the-badge&logo=paypal)](https://www.paypal.com/donate/?hosted_button_id=&business=github.com/iCleyvin/romm-connect/issues&currency_code=USD)
-
-> This app is free and open source. If you enjoy it, consider supporting the developer!
+A mobile client for [RoMM](https://github.com/rommapp/romm) (ROM Manager) that lets you browse, play, and manage a retro game collection from your phone.
 
 ---
 
 ## Screenshots
 
 <p align="center">
-  <img src="docs/screenshots/server_config.png" width="200" alt="Connect to a RoMM server" />
-  <img src="docs/screenshots/login.png" width="200" alt="Sign in with a RoMM API token" />
   <img src="docs/screenshots/home.png" width="200" alt="Home dashboard with a demo library" />
   <img src="docs/screenshots/platforms.png" width="200" alt="Browse platforms" />
   <img src="docs/screenshots/collections.png" width="200" alt="Browse regular and smart collections" />
@@ -28,10 +20,10 @@ The home and library screenshots use sample data.
 
 ## Features
 
-- **Connect** — type your server address (HTTPS is tried first, then HTTP) or scan a RoMM pairing QR to set up the server and sign in at once
+- **Connect** — enter a server address (HTTPS is tried before HTTP when no scheme is provided) or scan a RoMM pairing QR to set up the server and sign in at once
 - **Sign in** — username/password (OAuth2 with automatic token refresh) or a RoMM API token; the session is kept in the device keystore and the password is never stored
 - **Dashboard** — library stats, continue playing, recently added, global search
-- **Browse** — platforms, collections and smart collections, with infinite scroll and per-section search
+- **Browse** — platforms, collections and smart collections; search platforms and ROM galleries, with infinite scrolling in ROM galleries
 - **ROM details** — cover, metadata, screenshots, rating, play status and backlog
 - **Play** — EmulatorJS in-app, using the copy bundled with your RoMM server (CDN fallback), with BIOS files from the platform's firmware
 - **Cloud saves** — battery saves are restored when a game starts and uploaded while you play and when you leave; save states go to the server from the emulator menu
@@ -79,11 +71,11 @@ npx expo start
 # Prebuild Android
 npx expo prebuild --platform android --no-install
 
-# Build
+# Build a locally installable release APK
 cd android && ./gradlew assembleRelease
 ```
 
-The APK will be at `android/app/build/outputs/apk/release/app-release.apk`
+The APK will be at `android/app/build/outputs/apk/release/app-release.apk`. For a distributable release, configure Android release signing with your own keystore; do not commit the keystore or its passwords.
 
 ---
 
@@ -102,7 +94,7 @@ The APK will be at `android/app/build/outputs/apk/release/app-release.apk`
 
 ## Supported Platforms
 
-Any platform the RoMM web player can run with EmulatorJS: NES, SNES, N64, Game Boy / Color / Advance, Nintendo DS, PlayStation, Genesis / Mega Drive, Master System, Game Gear, Sega CD, 32X, Saturn, Arcade, Neo Geo, Atari, Commodore, TurboGrafx and more. The full table lives in `src/config/emulation.ts`.
+The app includes EmulatorJS core mappings for systems such as NES, SNES, N64, Game Boy / Color / Advance, Nintendo DS, PlayStation, Genesis / Mega Drive, Master System, Game Gear, Sega CD, 32X, Saturn, Arcade, Neo Geo, Atari, Commodore, and TurboGrafx. The full table lives in `src/config/emulation.ts`.
 
 PSP and DOS cores need multi-threading that an in-app web view cannot provide; those games open in your browser instead.
 
@@ -131,22 +123,15 @@ src/
 RoMM Connect communicates with RoMM via its REST API:
 
 - **Auth**: `POST /api/token` (OAuth2 password grant with scopes)
-- **Platforms**: `GET /api/platforms`, `POST /api/platforms` (scan)
+- **Platforms**: `GET /api/platforms`
+- **Library scan**: `POST /api/tasks/scan` (with a fallback to `/api/tasks/run/scan_library`)
 - **ROMs**: `GET /api/roms` (paginated), `GET /api/roms/{id}`
-- **Upload**: `POST /api/roms` (multipart/form-data, field name = filename)
+- **Upload**: chunked upload through `/api/roms/upload/*` when supported; older servers fall back to `POST /api/roms` (multipart/form-data)
 - **Stats**: `GET /api/stats`
 - **Heartbeat**: `GET /api/heartbeat`
 - **User**: `GET /api/users/me`, `PUT /api/roms/{id}/props`
 - **Collections**: `GET /api/collections`
 - **Assets**: `GET /api/raw/assets/{path}` (covers, logos)
-
----
-
-## Support the Project
-
-If RoMM Connect has been useful to you, consider making a donation. Every contribution helps keep the project alive!
-
-[![Donate with PayPal](https://img.shields.io/badge/Donate-PayPal-blue.svg?style=for-the-badge&logo=paypal)](https://www.paypal.com/donate/?hosted_button_id=&business=github.com/iCleyvin/romm-connect/issues&currency_code=USD)
 
 ---
 
@@ -156,4 +141,4 @@ MIT
 
 ---
 
-*Built with React Native, Expo, and EmulatorJS. Powered by RoMM.*
+Built with React Native, Expo, and EmulatorJS. Powered by RoMM.
