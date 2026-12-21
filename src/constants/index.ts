@@ -50,4 +50,5 @@ export const LINKS = {
   REPO: 'https://github.com/iCleyvin/romm-connect',
   PRIVACY: 'https://icleyvin.github.io/romm-connect/privacy-policy.html',
   TERMS: 'https://icleyvin.github.io/romm-connect/terms.html',
+  DONATE: 'https://paypal.me/LeonisAlcantara',
 };

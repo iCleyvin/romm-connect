@@ -83,6 +83,7 @@ const SettingsScreen = () => {
 
         <SectionTitle colors={colors} title="About" />
         <View style={card}>
+          <Row colors={colors} icon="heart" label="Support development" tint={colors.accent} onPress={() => Linking.openURL(LINKS.DONATE)} />
           <Row colors={colors} icon="github" label="Source code" onPress={() => Linking.openURL(LINKS.REPO)} />
           <Row colors={colors} icon="shield-lock" label="Privacy policy" onPress={() => Linking.openURL(LINKS.PRIVACY)} />
           <Row colors={colors} icon="file-document" label="Terms of use" onPress={() => Linking.openURL(LINKS.TERMS)} last />

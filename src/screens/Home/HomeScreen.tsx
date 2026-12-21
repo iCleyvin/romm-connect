@@ -10,6 +10,7 @@ import {
   RefreshControl,
   TouchableOpacity,
   ActivityIndicator,
+  Linking,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
@@ -19,7 +20,7 @@ import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { useApp } from '../../store/AppContext';
 import { describeError, getPlatforms, getRoms, getStats, httpStatus, startScan, waitForTask } from '../../api';
 import { queryKeys } from '../../api/queryClient';
-import { SCOPES } from '../../constants';
+import { LINKS, SCOPES } from '../../constants';
 import { useDebouncedValue } from '../../hooks/useDebouncedValue';
 import { useRefetchOnFocus } from '../../hooks/useRefetchOnFocus';
 import { Rom, RootStackParamList } from '../../types';
@@ -224,6 +225,22 @@ const HomeScreen = () => {
               </ScrollView>
             </View>
           )}
+
+          <View style={[styles.donationCard, { backgroundColor: colors.topLayer, borderColor: colors.border }]}>
+            <MaterialCommunityIcons name="heart" size={24} color={colors.accent} />
+            <View style={styles.donationBody}>
+              <Text style={[styles.donationTitle, { color: colors.text }]}>Enjoying RoMM Connect?</Text>
+              <Text style={[styles.donationText, { color: colors.textSecondary }]}>
+                It is free and open source. A donation keeps it going.
+              </Text>
+            </View>
+            <TouchableOpacity
+              style={[styles.donationButton, { backgroundColor: colors.accent }]}
+              onPress={() => Linking.openURL(LINKS.DONATE)}
+            >
+              <Text style={styles.donationButtonText}>Donate</Text>
+            </TouchableOpacity>
+          </View>
         </ScrollView>
       )}
     </View>
@@ -387,6 +404,25 @@ const styles = StyleSheet.create({
   },
   platformChipText: { fontSize: fontSize.sm, fontWeight: '600', maxWidth: 130 },
   platformChipCount: { fontSize: fontSize.sm },
+  donationCard: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+    marginHorizontal: spacing.md,
+    marginTop: spacing.xl,
+    padding: spacing.md,
+    borderRadius: borderRadius.lg,
+    borderWidth: 1,
+  },
+  donationBody: { flex: 1 },
+  donationTitle: { fontSize: fontSize.md, fontWeight: '700' },
+  donationText: { fontSize: fontSize.sm, marginTop: 2, lineHeight: 17 },
+  donationButton: {
+    paddingHorizontal: 16,
+    paddingVertical: 10,
+    borderRadius: borderRadius.lg,
+  },
+  donationButtonText: { color: '#fff', fontSize: fontSize.md, fontWeight: '700' },
 });
 
 export default HomeScreen;
