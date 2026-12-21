@@ -49,8 +49,8 @@ Entertainment
 ## Content Rating
 IARC: Everyone (no violence, no in-app purchases, no ads, no user-generated content)
 
-## Contact Email
-github.com/iCleyvin/romm-connect/issues
+## Contact
+Public support goes through https://github.com/iCleyvin/romm-connect/issues. Play Console asks for a contact e-mail: set it in the console; it is not kept in this repository.
 
 ## Privacy Policy URL
 https://icleyvin.github.io/romm-connect/privacy-policy.html
